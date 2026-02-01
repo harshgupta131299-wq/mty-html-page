@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine </title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4d6d, #ffb703, #ffd6e0);
+    font-family: "Comic Sans MS", "Arial", sans-serif;
+    animation: bgMove 6s infinite alternate;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: left; }
+    100% { background-position: right; }
+  }
+
+  .card {
+    background: white;
+    padding: 35px 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+  }
+
+  h1 {
+    color: #ff006e;
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  button {
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 35px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: linear-gradient(135deg, #ff006e, #ff4d6d);
+    color: white;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  #no {
+    background: #adb5bd;
+    color: white;
+    position: fixed;
+    transition: all 0.12s ease;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1> Kirti, will you be my Valentine? </h1>
+  <button id="yes" onclick="yesClicked()">Yes </button>
+  <button id="no">No </button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  function escapeNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform =
+      `rotate(${Math.random()*40 - 20}deg) scale(${Math.random()*0.5 + 0.7})`;
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseenter", escapeNo);
+
+  // Mobile (touch)
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    escapeNo();
+  });
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        text-align:center;
+        color:white;
+        animation: pop 1s ease;">
+        <h1 style="font-size:42px;"> Yayyy Kirti!! </h1>
+        <h2>You just made my heart very happy(My Thotam)</h2>
+        <h3>Happy Valentine’s </h3>
+      </div>
+    `;
+  }
+
+  // Initial jump
+  escapeNo();
+</script>
+
+</body>
+</html>
